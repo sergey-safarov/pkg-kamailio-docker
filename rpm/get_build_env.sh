@@ -49,7 +49,7 @@ build_prep_centos() {
 		;;
 	10)
 		dnf config-manager --set-enabled crb
-		dnf -y install java-devel
+		dnf -y install java-devel radcli-compat-devel
 		;;
 	esac
 	dnf -y install libdb-devel
@@ -109,14 +109,6 @@ install_rpms() {
 	esac
 }
 
-build_locally_freeradius_client() {
-	wget --no-verbose --continue https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/source/tree/Packages/f/freeradius-client-1.1.7-38.fc45.src.rpm
-	get_build_deps freeradius-client-*.src.rpm
-	rpmbuild -ra --nocheck freeradius-client-*.src.rpm
-	install_rpms ~/rpmbuild/RPMS/*/*
-	rm -f freeradius-client-*.src.rpm
-}
-
 build_locally_libphonenumber() {
 	wget --no-verbose --continue https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/source/tree/Packages/l/libphonenumber-8.13.55-13.fc45.src.rpm
 	get_build_deps libphonenumber-*.src.rpm
@@ -161,10 +153,10 @@ get_locally_build_list_centos() {
 		echo "libphonenumber libnats wolfssl geoip_data geoip"
 		;;
 	9)
-		echo "libphonenumber libnats freeradius_client wolfssl geoip_data geoip"
+		echo "libphonenumber libnats wolfssl geoip_data geoip"
 		;;
 	10)
-		echo "libphonenumber libnats freeradius_client wolfssl geoip_data geoip"
+		echo "libphonenumber libnats wolfssl geoip_data geoip"
 		;;
 	esac
 }
@@ -175,10 +167,10 @@ get_locally_build_list_rhel() {
 		echo "libphonenumber libnats wolfssl geoip_data geoip"
 		;;
 	9)
-		echo "libphonenumber libnats freeradius_client wolfssl geoip_data geoip"
+		echo "libphonenumber libnats wolfssl geoip_data geoip"
 		;;
 	10)
-		echo "libphonenumber libnats freeradius_client wolfssl geoip_data geoip"
+		echo "libphonenumber libnats wolfssl geoip_data geoip"
 		;;
 	esac
 }
